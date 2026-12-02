@@ -26,6 +26,8 @@ Defined in [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SK
 | --- | --- |
 | [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) | Core agent skill instructions, architecture mapping, and porting workflow. |
 | [`scripts/export-php-routes.sh`](scripts/export-php-routes.sh) | Analyzes a legacy Laravel PHP app (routes, models, migrations, and `composer.json` dependencies) into a resumable, slice-prioritized `migration-manifest.json`. |
+| [`analyzer/`](analyzer) | Rust CLI (`laravel-rust-migrate`) using `tree-sitter-php` to statically analyze PHP projects and generate `migration-manifest.json`, `dependency-graph.json`, `package-compatibility.json`, and `migration-report.md`. |
+| [`compatibility/`](compatibility) | Version-aware YAML compatibility profiles (`laravel-php-10/11/12-to-rust-0.x.yaml`) scoring features and Composer packages. |
 | [`templates/parity_check.rs`](templates/parity_check.rs) | Integration test template that compares HTTP status codes and JSON/Inertia payloads between the legacy PHP server and the Rust server. |
 | [`templates/db_parity_check.rs`](templates/db_parity_check.rs) | Integration test template that verifies database write & row-level parity between isolated PHP and Rust test databases. |
 | [`references/ecosystem-mapping.md`](references/ecosystem-mapping.md) | Mapping matrix for common Composer packages, Sanctum/Passport auth, queues, and serialization edge cases (`422` errors, `i64` IDs, decimals). |

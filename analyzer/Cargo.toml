@@ -1,0 +1,22 @@
+[package]
+name = "laravel-php-to-rust-analyzer"
+version = "0.1.0"
+edition = "2024"
+description = "Static PHP AST analyzer and migration manifest generator for Laravel PHP -> Laravel for Rust"
+
+[[bin]]
+name = "laravel-rust-migrate"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_yaml = "0.9"
+tree-sitter = "0.24"
+tree-sitter-php = "0.23"
+walkdir = "2"
+
+[dev-dependencies]
+tempfile = "3"

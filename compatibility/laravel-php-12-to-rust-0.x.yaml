@@ -1,0 +1,91 @@
+source_laravel_version: "12.x"
+target_rust_framework: "laravel-rust 0.1.x"
+notes: "Laravel 12 starter kits (React/Vue/Livewire) and streamlined bootstrap/app.php."
+
+features:
+  eloquent_models:
+    status: supported
+    notes: "Map to #[model] structs with explicit relationships and #[factory]."
+  form_requests:
+    status: supported
+    notes: "Map to #[laravel::input(fills = Model)] with #[validate(...)]."
+  controllers:
+    status: ai_assisted
+    notes: "Port to resource-oriented async handlers in src/http/handlers/."
+  routing:
+    status: supported
+    notes: "Map routes/web.php and routes/api.php to src/routes/*.rs."
+  middleware:
+    status: ai_assisted
+    notes: "Extract middleware configuration from bootstrap/app.php into Rust middleware."
+  policies:
+    status: supported
+    notes: "Map to #[policy] structs or input authorization hooks."
+  migrations:
+    status: manual_review
+    notes: "Keep existing production DB schema; map forward-only SQL migrations carefully."
+  jobs_and_queues:
+    status: ai_assisted
+    notes: "Map queued jobs to Rust DB/Redis/SQS queues or durable workflows."
+  events_and_listeners:
+    status: ai_assisted
+    notes: "Map to src/events/ and src/listeners/."
+  inertia_frontend:
+    status: supported
+    notes: "Keep resources/js/pages/ intact; map Inertia::render to inertia::render."
+  blade_views:
+    status: manual_review
+    notes: "Port simple templates or migrate to Inertia."
+  livewire:
+    status: unsupported
+    notes: "Do not 1:1 translate; refactor interactive components to Inertia."
+
+packages:
+  laravel/framework:
+    status: supported
+    rust_target: "laravel-rust"
+    notes: "Core framework mapped via SKILL.md."
+  laravel/sanctum:
+    status: ai_assisted
+    rust_target: "laravel-rust auth (session/bearer)"
+    notes: "Verify SPA cookie CORS/SameSite or bearer token middleware."
+  laravel/horizon:
+    status: ai_assisted
+    rust_target: "laravel-rust Redis queue workers"
+    notes: "Dashboard/metrics differ; port worker logic and retries."
+  laravel/reverb:
+    status: supported
+    rust_target: "laravel-rust broadcasting"
+    notes: "Preserve channel names and payload shapes."
+  laravel/cashier:
+    status: unsupported
+    rust_target: "async-stripe"
+    notes: "No official Rust Cashier equivalent; implement custom Stripe webhooks."
+  laravel/scout:
+    status: manual_review
+    rust_target: "meilisearch-sdk / typesense"
+    notes: "Port searchable indexing explicitly."
+  laravel/passport:
+    status: unsupported
+    rust_target: "oauth2 crate / external IdP"
+    notes: "Full OAuth2 server requires architectural review."
+  livewire/livewire:
+    status: unsupported
+    rust_target: "Inertia (React/Vue/Svelte)"
+    notes: "Refactor Livewire components to Inertia pages."
+  inertiajs/inertia-laravel:
+    status: supported
+    rust_target: "laravel::inertia"
+    notes: "Built into laravel-rust."
+  spatie/laravel-permission:
+    status: manual_review
+    rust_target: "#[policy] + existing RBAC tables"
+    notes: "Keep existing roles/permissions tables; implement checks in Rust."
+  spatie/laravel-activitylog:
+    status: ai_assisted
+    rust_target: "Domain event listener / audit helper"
+    notes: "Emit audit rows explicitly."
+  spatie/laravel-medialibrary:
+    status: manual_review
+    rust_target: "object_store / S3 + media table"
+    notes: "Preserve disk paths and conversions."
