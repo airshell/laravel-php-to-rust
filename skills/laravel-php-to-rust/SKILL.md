@@ -82,7 +82,8 @@ Execute these steps in order for every requested feature slice:
 
 1. **Audit the PHP Slice**
    - Read the PHP model(s), migration(s), Form Request(s), controller, policy, service classes, routes, frontend page/API consumer, and feature tests.
-   - Check `composer.json` dependencies used by the slice (e.g., Spatie packages, Cashier, Horizon). Flag missing or unstable Rust equivalents before writing code.
+   - Check `composer.json` dependencies used by the slice (e.g., Spatie packages, Cashier, Horizon). Consult `references/ecosystem-mapping.md` and flag missing or unstable Rust equivalents before writing code.
+   - Use `scripts/export-php-routes.sh` to generate a resumable, dependency-ordered `migration-manifest.json` (routes, models, migrations, and Composer package notes), and see `examples/posts-crud/README.md` for a golden vertical-slice reference.
 2. **Port Models & Validation**
    - Define `#[model]` structs and relationships in `src/models/`.
    - Define `#[laravel::input]` structs with `#[validate(...)]` rules and authorization.

@@ -89,7 +89,7 @@ jobs:
 
       - name: Run parity test harness
         env:
-          LEGACY_PHP_URL: ${{ vars.LEGACY_PHP_URL || '[http://127.0.0.1:8000](http://127.0.0.1:8000)' }}
-          RUST_APP_URL: ${{ vars.RUST_APP_URL || '[http://127.0.0.1:3000](http://127.0.0.1:3000)' }}
+          LEGACY_PHP_URL: ${{ vars.LEGACY_PHP_URL || 'http://127.0.0.1:8000' }}
+          RUST_APP_URL: ${{ vars.RUST_APP_URL || 'http://127.0.0.1:3000' }}
           PARITY_BEARER_TOKEN: ${{ secrets.PARITY_BEARER_TOKEN }}
         run: cargo test --test parity_check -- --ignored --nocapture

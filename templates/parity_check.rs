@@ -13,8 +13,8 @@ struct ParityConfig {
 impl ParityConfig {
     fn from_env() -> Self {
         Self {
-            php_base: env::var("LEGACY_PHP_URL").unwrap_or_else(|_| "[http://127.0.0.1:8000](http://127.0.0.1:8000)".into()),
-            rust_base: env::var("RUST_APP_URL").unwrap_or_else(|_| "[http://127.0.0.1:3000](http://127.0.0.1:3000)".into()),
+            php_base: env::var("LEGACY_PHP_URL").unwrap_or_else(|_| "http://127.0.0.1:8000".into()),
+            rust_base: env::var("RUST_APP_URL").unwrap_or_else(|_| "http://127.0.0.1:3000".into()),
             bearer_token: env::var("PARITY_BEARER_TOKEN").ok(),
         }
     }

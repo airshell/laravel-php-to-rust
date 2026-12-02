@@ -25,8 +25,11 @@ Defined in [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SK
 | Path | Description |
 | --- | --- |
 | [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) | Core agent skill instructions, architecture mapping, and porting workflow. |
-| [`scripts/export-php-routes.sh`](scripts/export-php-routes.sh) | Exports routes from a legacy Laravel PHP app (`php artisan route:list --json`) into a `migration-manifest.json` checklist. |
+| [`scripts/export-php-routes.sh`](scripts/export-php-routes.sh) | Analyzes a legacy Laravel PHP app (routes, models, migrations, and `composer.json` dependencies) into a resumable, slice-prioritized `migration-manifest.json`. |
 | [`templates/parity_check.rs`](templates/parity_check.rs) | Integration test template that compares HTTP status codes and JSON/Inertia payloads between the legacy PHP server and the Rust server. |
+| [`templates/db_parity_check.rs`](templates/db_parity_check.rs) | Integration test template that verifies database write & row-level parity between isolated PHP and Rust test databases. |
+| [`references/ecosystem-mapping.md`](references/ecosystem-mapping.md) | Mapping matrix for common Composer packages, Sanctum/Passport auth, queues, and serialization edge cases (`422` errors, `i64` IDs, decimals). |
+| [`examples/posts-crud/README.md`](examples/posts-crud/README.md) | Complete "golden vertical slice" example showing PHP-to-Rust migration for Model, Input Validation, Handler, Route, and Feature Test. |
 | [`.github/workflows/migration-verify.yml`](.github/workflows/migration-verify.yml) | GitHub Actions workflow for Rust formatting/linting/tests (`rustfmt`, `clippy`, `cargo test`), frontend typecheck/build, and optional HTTP parity checks. |
 | [`laravel-php/`](laravel-php) | Default Laravel PHP codebase included as a structural reference. |
 | [`laravel-rust/`](laravel-rust) | Default Laravel for Rust codebase included as a structural reference. |
