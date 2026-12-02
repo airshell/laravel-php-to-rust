@@ -8,7 +8,7 @@ An AI agent skill and verification toolkit for porting existing **Laravel PHP** 
 
 ## What This Skill Does
 
-Defined in [`laravel_php_to_rust_migration_skill.md`](laravel_php_to_rust_migration_skill.md), this skill gives coding agents a structured, verification-first workflow to migrate Laravel applications without breaking existing schemas, APIs, or frontend clients:
+Defined in [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md), this skill gives coding agents a structured, verification-first workflow to migrate Laravel applications without breaking existing schemas, APIs, or frontend clients:
 
 - **Vertical-Slice Porting:** Migrates one complete feature slice at a time (`Database Schema & Model → Validation & Auth → Handler/Service → Route → Frontend Adapter → Feature Test`) instead of risky full-repo rewrites.
 - **Architecture Mapping:** Maps PHP Eloquent models, Form Requests, controllers, routes, middleware, policies, queues, broadcasting, and Pest/PHPUnit feature tests to their Rust equivalents (`#[model]`, `#[laravel::input]`, `async` handlers, compile-time `route!` macros, and `#[laravel::test]`).
@@ -24,7 +24,7 @@ Defined in [`laravel_php_to_rust_migration_skill.md`](laravel_php_to_rust_migrat
 
 | Path | Description |
 | --- | --- |
-| [`laravel_php_to_rust_migration_skill.md`](laravel_php_to_rust_migration_skill.md) | Core agent skill instructions, architecture mapping, and porting workflow. |
+| [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) | Core agent skill instructions, architecture mapping, and porting workflow. |
 | [`scripts/export-php-routes.sh`](scripts/export-php-routes.sh) | Exports routes from a legacy Laravel PHP app (`php artisan route:list --json`) into a `migration-manifest.json` checklist. |
 | [`templates/parity_check.rs`](templates/parity_check.rs) | Integration test template that compares HTTP status codes and JSON/Inertia payloads between the legacy PHP server and the Rust server. |
 | [`.github/workflows/migration-verify.yml`](.github/workflows/migration-verify.yml) | GitHub Actions workflow for Rust formatting/linting/tests (`rustfmt`, `clippy`, `cargo test`), frontend typecheck/build, and optional HTTP parity checks. |
@@ -37,7 +37,7 @@ Defined in [`laravel_php_to_rust_migration_skill.md`](laravel_php_to_rust_migrat
 
 ### 1. Load the Skill in Your Agent
 
-Copy [`laravel_php_to_rust_migration_skill.md`](laravel_php_to_rust_migration_skill.md) as `SKILL.md` into your agent's skills directory (for example, `.agents/skills/laravel-php-to-rust/SKILL.md` in your workspace or your global agent skills folder), or reference it directly in your prompt when asking the agent to port a feature slice.
+Copy [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) as `SKILL.md` into your agent's skills directory (for example, `.agents/skills/laravel-php-to-rust/SKILL.md` in your workspace or your global agent skills folder), or reference it directly in your prompt when asking the agent to port a feature slice.
 
 > **Tip:** Both [`laravel-php/`](laravel-php) and [`laravel-rust/`](laravel-rust) are included in this repository so you (and your agent) can inspect the default project layouts, `composer.json`, `Cargo.toml`, and conventions side-by-side.
 
