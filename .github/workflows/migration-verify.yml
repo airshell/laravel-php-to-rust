@@ -1,0 +1,95 @@
+name: Migration Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust-verify:
+    name: Rust Format, Lint & Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Run unit & feature tests
+        run: cargo test
+
+  frontend-verify:
+    name: Frontend Typecheck & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for package.json
+        id: check_pkg
+        run: |
+          if [ -f "package.json" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        if: steps.check_pkg.outputs.exists == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        if: steps.check_pkg.outputs.exists == 'true'
+        run: npm ci
+
+      - name: Typecheck
+        if: steps.check_pkg.outputs.exists == 'true'
+        run: |
+          if npm run | grep -q "typecheck"; then
+            npm run typecheck
+          elif [ -f "tsconfig.json" ]; then
+            npx tsc --noEmit
+          fi
+
+      - name: Build frontend
+        if: steps.check_pkg.outputs.exists == 'true'
+        run: npm run build
+
+  parity-check:
+    name: PHP vs Rust HTTP Parity
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_PARITY_CHECK == 'true'
+    needs: [rust-verify]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run parity test harness
+        env:
+          LEGACY_PHP_URL: ${{ vars.LEGACY_PHP_URL || '[http://127.0.0.1:8000](http://127.0.0.1:8000)' }}
+          RUST_APP_URL: ${{ vars.RUST_APP_URL || '[http://127.0.0.1:3000](http://127.0.0.1:3000)' }}
+          PARITY_BEARER_TOKEN: ${{ secrets.PARITY_BEARER_TOKEN }}
+        run: cargo test --test parity_check -- --ignored --nocapture

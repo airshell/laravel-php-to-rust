@@ -1,0 +1,77 @@
+# Laravel PHP to Rust Migration Skill
+
+![Laravel PHP to Rust](laravel-php-to-rust.png)
+
+An AI agent skill and verification toolkit for porting existing **Laravel PHP** (`laravel/laravel` + `laravel/framework`) applications to **Laravel for Rust** (`laravel/rust` + `laravel/rust-framework`).
+
+---
+
+## What This Skill Does
+
+Defined in [`laravel_php_to_rust_migration_skill.md`](laravel_php_to_rust_migration_skill.md), this skill gives coding agents a structured, verification-first workflow to migrate Laravel applications without breaking existing schemas, APIs, or frontend clients:
+
+- **Vertical-Slice Porting:** Migrates one complete feature slice at a time (`Database Schema & Model → Validation & Auth → Handler/Service → Route → Frontend Adapter → Feature Test`) instead of risky full-repo rewrites.
+- **Architecture Mapping:** Maps PHP Eloquent models, Form Requests, controllers, routes, middleware, policies, queues, broadcasting, and Pest/PHPUnit feature tests to their Rust equivalents (`#[model]`, `#[laravel::input]`, `async` handlers, compile-time `route!` macros, and `#[laravel::test]`).
+- **Frontend Integration:**
+  - **Inertia.js Monoliths (React, Vue, Svelte):** Preserves `resources/js/pages/**/*` and maps `inertia::render`, `inertia::defer`, `inertia::lazy`, shared props, and validation error bags.
+  - **Decoupled Frontends (Next.js, Nuxt, SvelteKit, SPAs):** Preserves JSON DTO shapes, HTTP status codes, `422` validation payloads, CORS, and cookie/bearer authentication.
+  - **Legacy Blade & Livewire:** Guides porting Blade templates or refactoring Livewire components into Inertia pages.
+- **Database & Rollout Safety:** Preserves existing production database schemas, enforces explicit eager loading (no silent lazy loading), and outlines Strangler Fig / parallel rollout rules.
+
+---
+
+## Repository Contents
+
+| Path | Description |
+| --- | --- |
+| [`laravel_php_to_rust_migration_skill.md`](laravel_php_to_rust_migration_skill.md) | Core agent skill instructions, architecture mapping, and porting workflow. |
+| [`scripts/export-php-routes.sh`](scripts/export-php-routes.sh) | Exports routes from a legacy Laravel PHP app (`php artisan route:list --json`) into a `migration-manifest.json` checklist. |
+| [`templates/parity_check.rs`](templates/parity_check.rs) | Integration test template that compares HTTP status codes and JSON/Inertia payloads between the legacy PHP server and the Rust server. |
+| [`.github/workflows/migration-verify.yml`](.github/workflows/migration-verify.yml) | GitHub Actions workflow for Rust formatting/linting/tests (`rustfmt`, `clippy`, `cargo test`), frontend typecheck/build, and optional HTTP parity checks. |
+| [`laravel-php/`](laravel-php) | Default Laravel PHP codebase included as a structural reference. |
+| [`laravel-rust/`](laravel-rust) | Default Laravel for Rust codebase included as a structural reference. |
+
+---
+
+## How to Use
+
+### 1. Load the Skill in Your Agent
+
+Copy [`laravel_php_to_rust_migration_skill.md`](laravel_php_to_rust_migration_skill.md) as `SKILL.md` into your agent's skills directory (for example, `.agents/skills/laravel-php-to-rust/SKILL.md` in your workspace or your global agent skills folder), or reference it directly in your prompt when asking the agent to port a feature slice.
+
+> **Tip:** Both [`laravel-php/`](laravel-php) and [`laravel-rust/`](laravel-rust) are included in this repository so you (and your agent) can inspect the default project layouts, `composer.json`, `Cargo.toml`, and conventions side-by-side.
+
+### 2. Export Legacy PHP Routes (Optional)
+
+Generate a route migration manifest from your existing Laravel PHP application:
+
+```bash
+./scripts/export-php-routes.sh /path/to/legacy-laravel migration-manifest.json
+```
+
+Requires `php` and `jq`.
+
+### 3. Port in Vertical Slices & Verify Parity
+
+Ask your agent to port one route/feature slice at a time. To compare responses between your running PHP and Rust servers:
+
+1. Copy [`templates/parity_check.rs`](templates/parity_check.rs) into your Rust project's `tests/` directory.
+2. Start both servers (for example, PHP on `http://127.0.0.1:8000` and Rust on `http://127.0.0.1:3000`) against isolated test databases.
+3. Run the ignored parity tests:
+
+```bash
+LEGACY_PHP_URL=http://127.0.0.1:8000 \
+RUST_APP_URL=http://127.0.0.1:3000 \
+cargo test --test parity_check -- --ignored --nocapture
+```
+
+### 4. Enable CI Verification
+
+Copy [`.github/workflows/migration-verify.yml`](.github/workflows/migration-verify.yml) into your target repository's `.github/workflows/` directory to automatically run `cargo fmt --check`, `cargo clippy`, `cargo test`, and frontend checks on pushes and pull requests.
+
+---
+
+## Disclaimer & Legal Notice
+
+- **No Guarantees:** This skill and its accompanying templates/scripts are provided **"as is"**, without warranty or guarantee of any kind (express or implied). `laravel/rust-framework` is under active development, and this skill will continue to evolve and improve as the project progresses. Always review generated code and run thorough tests before deploying to production.
+- **Copyright & Trademarks:** All repository content is subject to the repository's copyright terms. **Laravel** and all other framework, product, and company names, logos, and trademarks mentioned in this repository are the property of their respective owners. This project is an independent community resource and is **not** affiliated with, endorsed by, or sponsored by Laravel or any other trademark holders.
