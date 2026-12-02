@@ -1,8 +1,8 @@
-# Laravel PHP to Rust Migration Skill
+# Laravel PHP to Rust Migration Toolkit
 
 ![Laravel PHP to Rust](laravel-php-to-rust.png)
 
-An AI agent skill and verification toolkit for porting existing **Laravel PHP** (`laravel/laravel` + `laravel/framework`) applications to **Laravel for Rust** (`laravel/rust` + `laravel/rust-framework`).
+AI-assisted **Laravel PHP** (`laravel/laravel` + `laravel/framework`) to **Laravel for Rust** (`laravel/rust` + `laravel/rust-framework`) migration toolkit: Tree-sitter PHP analyzer, version-aware compatibility profiles, vertical-slice agent skills, and HTTP/DB parity tests.
 
 ---
 
@@ -46,15 +46,19 @@ Copy [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md
 
 > **Tip:** Both [`laravel-php/`](laravel-php) and [`laravel-rust/`](laravel-rust) are included in this repository so you (and your agent) can inspect the default project layouts, `composer.json`, `Cargo.toml`, and conventions side-by-side.
 
-### 2. Export Legacy PHP Routes (Optional)
+### 2. Analyze Your Legacy PHP Project
 
-Generate a route migration manifest from your existing Laravel PHP application:
+Run the static PHP AST analyzer (`laravel-rust-migrate`, requires no PHP runtime or `composer install`) to generate `migration-manifest.json`, `dependency-graph.json`, `package-compatibility.json`, and `migration-report.md`:
+
+```bash
+cargo run --manifest-path analyzer/Cargo.toml -- analyze /path/to/legacy-laravel --output-dir .migration
+```
+
+Alternatively, if you have `php` and `jq` installed and want live `artisan route:list` / `model:show` output:
 
 ```bash
 ./scripts/export-php-routes.sh /path/to/legacy-laravel migration-manifest.json
 ```
-
-Requires `php` and `jq`.
 
 ### 3. Port in Vertical Slices & Verify Parity
 
@@ -73,6 +77,12 @@ cargo test --test parity_check -- --ignored --nocapture
 ### 4. Enable CI Verification
 
 Copy [`.github/workflows/migration-verify.yml`](.github/workflows/migration-verify.yml) into your target repository's `.github/workflows/` directory to automatically run `cargo fmt --check`, `cargo clippy`, `cargo test`, and frontend checks on pushes and pull requests.
+
+---
+
+## License
+
+This project is licensed under the **MIT License**.
 
 ---
 
