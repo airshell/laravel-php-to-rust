@@ -40,3 +40,12 @@ Use this reference alongside [`../skills/laravel-php-to-rust/SKILL.md`](../skill
 - **Null vs. Omitted Keys:** PHP Eloquent `JsonResource` often includes `null` fields explicitly (`"deleted_at": null`). Avoid `#[serde(skip_serializing_if = "Option::is_none")]` unless the legacy PHP endpoint also omits the key.
 - **Decimal & Money Columns:** Never use `f64` for currency or exact decimals. Use `rust_decimal::Decimal` (or integer minor units like cents) matching your PHP/DB precision.
 - **Pagination Envelopes:** If clients read `meta.current_page`, `meta.last_page`, `links`, and `data`, replicate that exact JSON wrapper in your Rust `PaginatedDto<T>`.
+
+---
+
+## 3. Runtime, Workflows & Deployment Notes
+
+- **Axum + Tokio Non-Blocking Rule:** `laravel-rust` runs on an async **Axum + Tokio** runtime rather than PHP-FPM's isolated process-per-request model. Never run blocking file/HTTP I/O or heavy CPU work directly inside async handlers; use `async` clients or offload blocking work via `tokio::task::spawn_blocking`.
+- **Durable Workflows for Long-Running PHP Chains:** Refactor multi-step, delayed, or webhook-waiting PHP job chains into `laravel-rust` **Durable Workflows**, which can pause across hours or days and resume safely after application restarts or deployments.
+- **Compile-Time & CI Tradeoffs:** Cold and `--release` LLVM builds take minutes compared to PHP's instant reload. Iterate locally with `cargo check` and targeted `cargo test <slice>` runs, and keep Cargo caching (such as `Swatinem/rust-cache@v2` in [`.github/workflows/migration-verify.yml`](../.github/workflows/migration-verify.yml)) enabled in CI.
+- **Single-Binary Deployment Topology:** Unlike PHP-FPM + Nginx + Supervisor setups, `laravel-rust` compiles to a single lightweight binary (suitable for containers or Laravel Cloud), simplifying web and worker deployment topologies.
