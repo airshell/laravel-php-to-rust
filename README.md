@@ -24,7 +24,7 @@ Defined in [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SK
 
 | Path | Description |
 | --- | --- |
-| [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) | Core agent skill instructions, architecture mapping, and porting workflow. |
+| [`skills/`](skills) | 30 MIT-licensed agent skills covering Laravel PHP-to-Rust migration, Laravel for Rust, Laravel & PHP, React/Vite/Tailwind, testing, and code quality (with [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) as the core migration workflow). |
 | [`scripts/export-php-routes.sh`](scripts/export-php-routes.sh) | Analyzes a legacy Laravel PHP app (routes, models, migrations, and `composer.json` dependencies) into a resumable, slice-prioritized `migration-manifest.json`. |
 | [`analyzer/`](analyzer) | Rust CLI (`laravel-rust-migrate`) using `tree-sitter-php` to statically analyze PHP projects and generate `migration-manifest.json`, `dependency-graph.json`, `package-compatibility.json`, and `migration-report.md`. |
 | [`compatibility/`](compatibility) | Version-aware YAML compatibility profiles (`laravel-php-10/11/12-to-rust-0.x.yaml`) scoring features and Composer packages. |
@@ -40,9 +40,23 @@ Defined in [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SK
 
 ## How to Use
 
-### 1. Load the Skill in Your Agent
+### 1. Install or Load the Skills in Your Agent
 
-Copy [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) as `SKILL.md` into your agent's skills directory (for example, `.agents/skills/laravel-php-to-rust/SKILL.md` in your workspace or your global agent skills folder), or reference it directly in your prompt when asking the agent to port a feature slice.
+Install all 30 skills via `npx` or copy `skills/` into your agent's skills directory (for example, `.agents/skills/` or `.claude/skills/`):
+
+```bash
+npx skills add airshell/laravel-php-to-rust
+```
+
+Or load [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) directly when porting a feature slice.
+
+| Area | Included Skills (`skills/`) |
+| --- | --- |
+| **Laravel for Rust** | `laravel-php-to-rust` · `laravel-rust-best-practices` · `laravel-rust-testing` · `laravel-rust-audit` · `rust-for-laravel-developers` |
+| **Laravel & PHP** | `laravel-best-practices` · `php-best-practices` · `laravel-inertia-react` · `laravel-owasp-security` · `laravel-database-optimization` · `laravel-testing` · `laravel-queues` · `laravel-ai-sdk` · `laravel-mcp` |
+| **React & Frontend** | `typescript-react-patterns` · `react-vite-best-practices` · `state-management` · `tailwind-best-practices` · `web-design-guidelines` |
+| **Testing & Quality** | `testing-best-practices` · `e2e-playwright-testing` · `test-slop` · `code-slop` · `technical-debt` · `clean-code-principles` |
+| **API, SEO & Workflow** | `api-design-patterns` · `seo-best-practices` · `git-workflow` · `project-docs` · `prd-writing` |
 
 > **Tip:** Both [`laravel-php/`](laravel-php) and [`laravel-rust/`](laravel-rust) are included in this repository so you (and your agent) can inspect the default project layouts, `composer.json`, `Cargo.toml`, and conventions side-by-side.
 
