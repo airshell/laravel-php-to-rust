@@ -6,11 +6,11 @@
   "license": "MIT",
   "author": {
     "name": "Agent Skills Contributors",
-    "url": "https://github.com/airshell/laravel-php-to-rust"
+    "url": "https://github.com/airshell/laravel-php-to-rust-go"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/airshell/laravel-php-to-rust"
+    "url": "https://github.com/airshell/laravel-php-to-rust-go"
   },
   "keywords": [
     "laravel",

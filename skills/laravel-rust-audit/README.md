@@ -93,7 +93,7 @@ Check this PR for authorization and data exposure
 ## Installation
 
 ```bash
-npx skills add airshell/laravel-php-to-rust --skill laravel-rust-audit
+npx skills add airshell/laravel-php-to-rust-go --skill laravel-rust-audit
 ```
 
 ## License

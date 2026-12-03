@@ -85,7 +85,7 @@ Review the tests in this PR against the authoring gate
 ## Installation
 
 ```bash
-npx skills add airshell/laravel-php-to-rust --skill test-slop
+npx skills add airshell/laravel-php-to-rust-go --skill test-slop
 ```
 
 ## License

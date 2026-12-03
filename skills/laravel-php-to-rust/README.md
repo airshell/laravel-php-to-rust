@@ -93,7 +93,7 @@ What replaces Sanctum, soft deletes and Horizon in Laravel for Rust?
 ## Installation
 
 ```bash
-npx skills add airshell/laravel-php-to-rust --skill laravel-php-to-rust
+npx skills add airshell/laravel-php-to-rust-go --skill laravel-php-to-rust
 ```
 
 ## License

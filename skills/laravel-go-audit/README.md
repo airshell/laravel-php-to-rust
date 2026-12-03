@@ -59,7 +59,7 @@ For writing the code use `laravel-go-best-practices`; for tests use `laravel-go-
 ## Installation
 
 ```bash
-npx skills add airshell/laravel-php-to-rust --skill laravel-go-audit
+npx skills add airshell/laravel-php-to-rust-go --skill laravel-go-audit
 ```
 
 ## References

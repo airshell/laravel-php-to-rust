@@ -95,7 +95,7 @@ Why does my Laravel for Rust list page return 500?
 ## Installation
 
 ```bash
-npx skills add airshell/laravel-php-to-rust --skill laravel-rust-best-practices
+npx skills add airshell/laravel-php-to-rust-go --skill laravel-rust-best-practices
 ```
 
 ## License

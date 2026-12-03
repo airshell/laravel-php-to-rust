@@ -75,7 +75,7 @@ Complements `laravel-go-best-practices` (code with no PHP original), `laravel-go
 ## Installation
 
 ```bash
-npx skills add airshell/laravel-php-to-rust --skill laravel-php-to-go
+npx skills add airshell/laravel-php-to-rust-go --skill laravel-php-to-go
 ```
 
 ## References

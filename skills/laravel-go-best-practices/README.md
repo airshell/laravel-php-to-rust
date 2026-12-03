@@ -109,7 +109,7 @@ Why does my Laravel for Go job never retry?
 ## Installation
 
 ```bash
-npx skills add airshell/laravel-php-to-rust --skill laravel-go-best-practices
+npx skills add airshell/laravel-php-to-rust-go --skill laravel-go-best-practices
 ```
 
 ## License

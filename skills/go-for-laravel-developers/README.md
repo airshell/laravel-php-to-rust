@@ -58,7 +58,7 @@ This skill is about the language. For the framework in Laravel for Go use `larav
 ## Installation
 
 ```bash
-npx skills add airshell/laravel-php-to-rust --skill go-for-laravel-developers
+npx skills add airshell/laravel-php-to-rust-go --skill go-for-laravel-developers
 ```
 
 ## References

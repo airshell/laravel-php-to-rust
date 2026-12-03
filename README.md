@@ -1,6 +1,6 @@
 # Laravel PHP to Rust & Go Migration Toolkit
 
-![Laravel PHP to Rust](laravel-php-to-rust.png)
+![Laravel PHP to Rust](laravel-php-to-rust.jpg)
 
 AI-assisted **Laravel PHP** (`laravel/laravel` + `laravel/framework`) to **Laravel for Rust** (`laravel/rust` + `laravel/rust-framework`) and **Laravel for Go** (`go.laravel.com`) migration toolkit: Tree-sitter PHP analyzer, version-aware compatibility profiles, vertical-slice agent skills, best-practice guides, and HTTP/DB parity tests.
 
@@ -48,7 +48,7 @@ Defined in [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SK
 Install all 35 skills via `npx` or copy `skills/` into your agent's skills directory (for example, `.agents/skills/` or `.claude/skills/`):
 
 ```bash
-npx skills add airshell/laravel-php-to-rust
+npx skills add airshell/laravel-php-to-rust-go
 ```
 
 Or load [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) (for Rust) or [`skills/laravel-php-to-go/SKILL.md`](skills/laravel-php-to-go/SKILL.md) (for Go) directly when porting a feature slice.
@@ -97,6 +97,8 @@ cargo test --test parity_check -- --ignored --nocapture
 Copy [`.github/workflows/migration-verify.yml`](.github/workflows/migration-verify.yml) into your target repository's `.github/workflows/` directory to automatically run `cargo fmt --check`, `cargo clippy`, `cargo test`, and frontend checks on pushes and pull requests.
 
 ### 5. Porting Laravel PHP to Laravel for Go (with Best Practices)
+
+![Laravel PHP to Go](laravel-php-to-go.jpg)
 
 When targeting **Laravel for Go** (`go.laravel.com`, see [`laravel-go/`](laravel-go)), pair the migration skill with the Go best-practices, testing, audit, and language guides:
 

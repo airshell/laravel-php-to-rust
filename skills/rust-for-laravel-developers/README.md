@@ -100,7 +100,7 @@ What is the Rust version of collect()->filter()->map() and ?? in PHP?
 ## Installation
 
 ```bash
-npx skills add airshell/laravel-php-to-rust --skill rust-for-laravel-developers
+npx skills add airshell/laravel-php-to-rust-go --skill rust-for-laravel-developers
 ```
 
 ## License

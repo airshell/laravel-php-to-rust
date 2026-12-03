@@ -81,7 +81,7 @@ Why does my queue fake record nothing?
 ## Installation
 
 ```bash
-npx skills add airshell/laravel-php-to-rust --skill laravel-rust-testing
+npx skills add airshell/laravel-php-to-rust-go --skill laravel-rust-testing
 ```
 
 ## License

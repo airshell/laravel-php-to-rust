@@ -88,7 +88,7 @@ Why does my Laravel for Go test pass when the feature is broken?
 ## Installation
 
 ```bash
-npx skills add airshell/laravel-php-to-rust --skill laravel-go-testing
+npx skills add airshell/laravel-php-to-rust-go --skill laravel-go-testing
 ```
 
 ## License
