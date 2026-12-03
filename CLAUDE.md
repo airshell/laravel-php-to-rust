@@ -1,16 +1,18 @@
-# CLAUDE.md — Using `laravel-php-to-rust` with Claude Code
+# CLAUDE.md — Using `laravel-php-to-rust` & `laravel-php-to-go` with Claude Code
 
-This file guides **Claude Code** when using [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) to port an existing Laravel PHP application into Laravel for Rust.
+This file guides **Claude Code** when using [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) (Rust) or [`skills/laravel-php-to-go/SKILL.md`](skills/laravel-php-to-go/SKILL.md) (Go) to port an existing Laravel PHP application.
 
 ## Skill & Reference Setup
 
-1. **Read the Migration Skill First:**
-   Load [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) before proposing or writing any migration code.
+1. **Read the Migration & Best-Practices Skills First:**
+   - **Rust:** Load [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) and `laravel-rust-best-practices` before writing Rust migration code.
+   - **Go:** Load [`skills/laravel-php-to-go/SKILL.md`](skills/laravel-php-to-go/SKILL.md) and `laravel-go-best-practices` (plus `laravel-go-testing` / `laravel-go-audit`) before writing Go migration code.
 2. **Consult the Bundled Reference Codebases:**
    - [`laravel-php/`](laravel-php) — Default Laravel PHP structure (`app/`, `routes/`, `database/`, `resources/`, `tests/`, `composer.json`).
    - [`laravel-rust/`](laravel-rust) — Default Laravel for Rust structure (`src/app.rs`, `src/routes/`, `src/http/handlers/`, `src/models/`, `database/migrations/`, `resources/js/pages/`, `tests/`, `Cargo.toml`, and `laravel-rust/.agents/skills/`).
-3. **Always Verify Installed Rust APIs:**
-   In the target Rust repository, read `Cargo.toml`, `AGENTS.md`, and `.agents/skills/` before generating code. Installed `laravel-rust` crate docs override assumptions from PHP Laravel.
+   - [`laravel-go/`](laravel-go) — Default Laravel for Go structure (`bootstrap/app.go`, `routes/`, `handlers/`, `models/`, `database/`, `resources/js/pages/`, `tests/`, `go.mod`, and `laravel-go/.agents/skills/`).
+3. **Always Verify Installed Target APIs:**
+   In the target repository, read `Cargo.toml` (Rust) or `go.mod` + `.agents/skills/writing-laravel-go-apps/scripts/docs-path.sh` (Go), `AGENTS.md`, and `.agents/skills/` before generating code. Installed framework docs override assumptions from PHP Laravel.
 
 ## Workflow for Existing Project Migrations
 

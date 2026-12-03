@@ -1,19 +1,21 @@
-# Laravel PHP to Rust Migration Toolkit
+# Laravel PHP to Rust & Go Migration Toolkit
 
 ![Laravel PHP to Rust](laravel-php-to-rust.png)
 
-AI-assisted **Laravel PHP** (`laravel/laravel` + `laravel/framework`) to **Laravel for Rust** (`laravel/rust` + `laravel/rust-framework`) migration toolkit: Tree-sitter PHP analyzer, version-aware compatibility profiles, vertical-slice agent skills, and HTTP/DB parity tests.
+AI-assisted **Laravel PHP** (`laravel/laravel` + `laravel/framework`) to **Laravel for Rust** (`laravel/rust` + `laravel/rust-framework`) and **Laravel for Go** (`go.laravel.com`) migration toolkit: Tree-sitter PHP analyzer, version-aware compatibility profiles, vertical-slice agent skills, best-practice guides, and HTTP/DB parity tests.
 
 ---
 
-## What This Skill Does
+## What This Toolkit Does
 
-Defined in [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md), this skill gives coding agents a structured, verification-first workflow to migrate Laravel applications without breaking existing schemas, APIs, or frontend clients:
+Defined in [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) (for Rust) and [`skills/laravel-php-to-go/SKILL.md`](skills/laravel-php-to-go/SKILL.md) (for Go), these skills give coding agents a structured, verification-first workflow to migrate Laravel applications without breaking existing schemas, APIs, or frontend clients:
 
 - **Vertical-Slice Porting:** Migrates one complete feature slice at a time (`Database Schema & Model → Validation & Auth → Handler/Service → Route → Frontend Adapter → Feature Test`) instead of risky full-repo rewrites.
-- **Architecture Mapping:** Maps PHP Eloquent models, Form Requests, controllers, routes, middleware, policies, queues, broadcasting, and Pest/PHPUnit feature tests to their Rust equivalents (`#[model]`, `#[laravel::input]`, `async` handlers, compile-time `route!` macros, and `#[laravel::test]`).
+- **Architecture Mapping:**
+  - **Rust (`laravel/rust-framework`):** Maps PHP Eloquent models, Form Requests, controllers, routes, middleware, policies, queues, broadcasting, and Pest/PHPUnit feature tests to `#[model]`, `#[laravel::input]`, `async` handlers, compile-time `route!` macros, and `#[laravel::test]`.
+  - **Go (`go.laravel.com`):** Maps PHP Eloquent models, Form Requests, controllers, routes, middleware, policies, queues, events, and Pest tests to Go structs, `r.Validate[T]` / `r.Query[T]`, resource-oriented handlers, `bootstrap/app.go` registries (`migrations.All`, `jobs.All`, `listeners.All`, `commands.All`), and `laraveltest`.
 - **Frontend Integration:**
-  - **Inertia.js Monoliths (React, Vue, Svelte):** Preserves `resources/js/pages/**/*` and maps `inertia::render`, `inertia::defer`, `inertia::lazy`, shared props, and validation error bags.
+  - **Inertia.js Monoliths (React, Vue, Svelte):** Preserves `resources/js/pages/**/*` and maps deferred/optional props, shared props, and validation error bags.
   - **Decoupled Frontends (Next.js, Nuxt, SvelteKit, SPAs):** Preserves JSON DTO shapes, HTTP status codes, `422` validation payloads, CORS, and cookie/bearer authentication.
   - **Legacy Blade & Livewire:** Guides porting Blade templates or refactoring Livewire components into Inertia pages.
 - **Database & Rollout Safety:** Preserves existing production database schemas, enforces explicit eager loading (no silent lazy loading), and outlines Strangler Fig / parallel rollout rules.
@@ -24,7 +26,7 @@ Defined in [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SK
 
 | Path | Description |
 | --- | --- |
-| [`skills/`](skills) | 30 MIT-licensed agent skills covering Laravel PHP-to-Rust migration, Laravel for Rust, Laravel & PHP, React/Vite/Tailwind, testing, and code quality (with [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) as the core migration workflow). |
+| [`skills/`](skills) | 35 MIT-licensed agent skills covering Laravel PHP-to-Rust and PHP-to-Go migration, Laravel for Rust, Laravel for Go, Laravel & PHP, React/Vite/Tailwind, testing, and code quality. |
 | [`scripts/export-php-routes.sh`](scripts/export-php-routes.sh) | Analyzes a legacy Laravel PHP app (routes, models, migrations, and `composer.json` dependencies) into a resumable, slice-prioritized `migration-manifest.json`. |
 | [`analyzer/`](analyzer) | Rust CLI (`laravel-rust-migrate`) using `tree-sitter-php` to statically analyze PHP projects and generate `migration-manifest.json`, `dependency-graph.json`, `package-compatibility.json`, and `migration-report.md`. |
 | [`compatibility/`](compatibility) | Version-aware YAML compatibility profiles (`laravel-php-10/11/12-to-rust-0.x.yaml`) scoring features and Composer packages. |
@@ -35,6 +37,7 @@ Defined in [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SK
 | [`.github/workflows/migration-verify.yml`](.github/workflows/migration-verify.yml) | GitHub Actions workflow for Rust formatting/linting/tests (`rustfmt`, `clippy`, `cargo test`), frontend typecheck/build, and optional HTTP parity checks. |
 | [`laravel-php/`](laravel-php) | Default Laravel PHP codebase included as a structural reference. |
 | [`laravel-rust/`](laravel-rust) | Default Laravel for Rust codebase included as a structural reference. |
+| [`laravel-go/`](laravel-go) | Default Laravel for Go codebase (`go.laravel.com`) included as a structural reference. |
 
 ---
 
@@ -42,23 +45,24 @@ Defined in [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SK
 
 ### 1. Install or Load the Skills in Your Agent
 
-Install all 30 skills via `npx` or copy `skills/` into your agent's skills directory (for example, `.agents/skills/` or `.claude/skills/`):
+Install all 35 skills via `npx` or copy `skills/` into your agent's skills directory (for example, `.agents/skills/` or `.claude/skills/`):
 
 ```bash
 npx skills add airshell/laravel-php-to-rust
 ```
 
-Or load [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) directly when porting a feature slice.
+Or load [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) (for Rust) or [`skills/laravel-php-to-go/SKILL.md`](skills/laravel-php-to-go/SKILL.md) (for Go) directly when porting a feature slice.
 
 | Area | Included Skills (`skills/`) |
 | --- | --- |
 | **Laravel for Rust** | `laravel-php-to-rust` · `laravel-rust-best-practices` · `laravel-rust-testing` · `laravel-rust-audit` · `rust-for-laravel-developers` |
+| **Laravel for Go** | `laravel-php-to-go` · `laravel-go-best-practices` · `laravel-go-testing` · `laravel-go-audit` · `go-for-laravel-developers` |
 | **Laravel & PHP** | `laravel-best-practices` · `php-best-practices` · `laravel-inertia-react` · `laravel-owasp-security` · `laravel-database-optimization` · `laravel-testing` · `laravel-queues` · `laravel-ai-sdk` · `laravel-mcp` |
 | **React & Frontend** | `typescript-react-patterns` · `react-vite-best-practices` · `state-management` · `tailwind-best-practices` · `web-design-guidelines` |
 | **Testing & Quality** | `testing-best-practices` · `e2e-playwright-testing` · `test-slop` · `code-slop` · `technical-debt` · `clean-code-principles` |
 | **API, SEO & Workflow** | `api-design-patterns` · `seo-best-practices` · `git-workflow` · `project-docs` · `prd-writing` |
 
-> **Tip:** Both [`laravel-php/`](laravel-php) and [`laravel-rust/`](laravel-rust) are included in this repository so you (and your agent) can inspect the default project layouts, `composer.json`, `Cargo.toml`, and conventions side-by-side.
+> **Tip:** [`laravel-php/`](laravel-php), [`laravel-rust/`](laravel-rust), and [`laravel-go/`](laravel-go) are all included in this repository so you (and your agent) can inspect default project layouts, `composer.json`, `Cargo.toml`, `go.mod`, and conventions side-by-side.
 
 ### 2. Analyze Your Legacy PHP Project
 
@@ -91,6 +95,26 @@ cargo test --test parity_check -- --ignored --nocapture
 ### 4. Enable CI Verification
 
 Copy [`.github/workflows/migration-verify.yml`](.github/workflows/migration-verify.yml) into your target repository's `.github/workflows/` directory to automatically run `cargo fmt --check`, `cargo clippy`, `cargo test`, and frontend checks on pushes and pull requests.
+
+### 5. Porting Laravel PHP to Laravel for Go (with Best Practices)
+
+When targeting **Laravel for Go** (`go.laravel.com`, see [`laravel-go/`](laravel-go)), pair the migration skill with the Go best-practices, testing, audit, and language guides:
+
+1. **Load the Go Skill Suite:**
+   - [`skills/laravel-php-to-go/SKILL.md`](skills/laravel-php-to-go/SKILL.md) — Core PHP-to-Go porting workflow, registry mapping (`migrations.All`, `jobs.All`, `listeners.All`, `commands.All`), and PHP habit traps.
+   - [`skills/laravel-go-best-practices/SKILL.md`](skills/laravel-go-best-practices/SKILL.md) — `go.laravel.com` pitfalls that compile but misbehave (`model.Update` over `model.Save`, passing `db.Transaction`'s `ctx`, eager loading with `With(...)`, `r.Validate` over `r.Bind`, `WhereGroup` for `OrWhere`, `db:",default"` pointers).
+   - [`skills/laravel-go-testing/SKILL.md`](skills/laravel-go-testing/SKILL.md) — `laraveltest` fakes, real login/token tests alongside `ActingAs`, and parallel `go test` isolation.
+   - [`skills/laravel-go-audit/SKILL.md`](skills/laravel-go-audit/SKILL.md) — 4-step security and correctness audit (`route:list --json`, `go vet`, search patterns, proof tests).
+   - [`skills/go-for-laravel-developers/SKILL.md`](skills/go-for-laravel-developers/SKILL.md) — Idiomatic Go 1.27 patterns for PHP/Laravel developers.
+2. **Check Installed Framework Docs & Reference App:**
+   Compare [`laravel-php/`](laravel-php) against [`laravel-go/`](laravel-go) (`bootstrap/app.go`, `routes/`, `handlers/`, `models/`, `tests/feature/`), and run `.agents/skills/writing-laravel-go-apps/scripts/docs-path.sh` inside your target Go app to read the exact Markdown docs for the installed `go.laravel.com` version.
+3. **Verify Every Ported Slice:**
+   ```bash
+   gofmt -l .
+   go vet ./...
+   go test ./...
+   npm run types:check && npm run build   # when Inertia frontend is present
+   ```
 
 ---
 

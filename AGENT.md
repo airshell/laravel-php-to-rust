@@ -1,19 +1,22 @@
-# Agent Guide: Laravel PHP → Laravel for Rust Migrations
+# Agent Guide: Laravel PHP → Laravel for Rust & Go Migrations
 
-This repository contains the [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) skill, verification templates, and two default reference codebases (`laravel-php/` and `laravel-rust/`) to help AI agents port existing **Laravel PHP** projects into **Laravel for Rust** (`laravel/rust` + `laravel/rust-framework`).
+This repository contains [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) (Rust), [`skills/laravel-php-to-go/SKILL.md`](skills/laravel-php-to-go/SKILL.md) (Go), verification templates, and three default reference codebases (`laravel-php/`, `laravel-rust/`, and `laravel-go/`) to help AI agents port existing **Laravel PHP** projects into **Laravel for Rust** (`laravel/rust` + `laravel/rust-framework`) or **Laravel for Go** (`go.laravel.com`).
 
 ---
 
-## 1. Core Skill & Reference Codebases
+## 1. Core Skills & Reference Codebases
 
-Always read and follow [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) before writing migration code.
+Always read the target migration skill before writing migration code:
+- **Rust target:** [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) (paired with `laravel-rust-best-practices`, `laravel-rust-testing`, `laravel-rust-audit`, `rust-for-laravel-developers`).
+- **Go target:** [`skills/laravel-php-to-go/SKILL.md`](skills/laravel-php-to-go/SKILL.md) (paired with `laravel-go-best-practices`, `laravel-go-testing`, `laravel-go-audit`, `go-for-laravel-developers`).
 
-Use the two included default codebases for side-by-side structural and API comparisons:
+Use the included default codebases for side-by-side structural and API comparisons:
 
 - **Legacy PHP Reference ([`laravel-php/`](laravel-php)):** Default `laravel/laravel` layout (`app/`, `routes/`, `database/`, `resources/`, `tests/`, `composer.json`, `artisan`).
 - **Target Rust Reference ([`laravel-rust/`](laravel-rust)):** Default `laravel/rust` layout (`src/app.rs`, `src/routes/`, `src/http/handlers/`, `src/http/middleware/`, `src/models/`, `database/migrations/`, `resources/js/pages/`, `tests/`, `Cargo.toml`, and `laravel-rust/.agents/skills/`).
+- **Target Go Reference ([`laravel-go/`](laravel-go)):** Default `go.laravel.com` layout (`bootstrap/app.go`, `routes/`, `handlers/`, `models/`, `services/`, `commands/`, `jobs/`, `events/`, `listeners/`, `database/`, `resources/js/pages/`, `tests/`, `go.mod`, and `laravel-go/.agents/skills/`).
 
-> **Important:** `laravel/rust-framework` is in active `0.x` development. Never guess Rust APIs from PHP Laravel. Always inspect the target project's `Cargo.toml`, installed crate docs, and `.agents/skills/` (such as `writing-laravel-rust-apps`, `database-and-models`, `validation-and-input`, `auth-and-authorization`, `queues-and-workflows`, `testing-laravel-rust-apps`, and `inertia-frontend` shown in [`laravel-rust/AGENTS.md`](laravel-rust/AGENTS.md)).
+> **Important:** Both `laravel/rust-framework` and `go.laravel.com` are in active `0.x` development. Never guess target APIs from PHP Laravel. Always inspect the target project's `Cargo.toml` or `go.mod`, bundled framework docs (`.agents/skills/writing-laravel-go-apps/scripts/docs-path.sh` for Go), and `.agents/skills/` (`writing-laravel-*-apps`, `database-and-models`, `validation-and-input`, `auth-and-authorization`, `queues-and-workflows`, `testing-laravel-*-apps`, `inertia-frontend`).
 
 ---
 

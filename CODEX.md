@@ -1,14 +1,17 @@
-# CODEX.md — Using `laravel-php-to-rust` with OpenAI Codex
+# CODEX.md — Using `laravel-php-to-rust` & `laravel-php-to-go` with OpenAI Codex
 
-This file guides **Codex** when using [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) to port existing Laravel PHP applications and incorporate migration changes into Laravel for Rust.
+This file guides **Codex** when using [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) (Rust) or [`skills/laravel-php-to-go/SKILL.md`](skills/laravel-php-to-go/SKILL.md) (Go) to port existing Laravel PHP applications.
 
 ## Context & References
 
 Before modifying files in a target migration repository, read:
 
-1. [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) — Core migration rules, architecture mapping table, frontend patterns, and Strangler Fig rollout rules.
+1. **Migration & Best-Practices Skills:**
+   - **Rust:** [`skills/laravel-php-to-rust/SKILL.md`](skills/laravel-php-to-rust/SKILL.md) + `laravel-rust-best-practices`
+   - **Go:** [`skills/laravel-php-to-go/SKILL.md`](skills/laravel-php-to-go/SKILL.md) + `laravel-go-best-practices` / `laravel-go-testing`
 2. [`laravel-php/`](laravel-php) — Default Laravel PHP codebase for comparing PHP conventions (`app/`, `routes/`, `database/migrations/`, `tests/`).
-3. [`laravel-rust/`](laravel-rust) — Default Laravel for Rust codebase for comparing Rust conventions (`src/app.rs`, `src/routes/`, `src/http/handlers/`, `src/models/`, `database/migrations/`, `resources/js/pages/`, `tests/`, and `laravel-rust/.agents/skills/`).
+3. [`laravel-rust/`](laravel-rust) — Default Laravel for Rust codebase (`src/app.rs`, `src/routes/`, `src/http/handlers/`, `src/models/`, `database/migrations/`, `resources/js/pages/`, `tests/`, and `laravel-rust/.agents/skills/`).
+4. [`laravel-go/`](laravel-go) — Default Laravel for Go codebase (`bootstrap/app.go`, `routes/`, `handlers/`, `models/`, `database/`, `resources/js/pages/`, `tests/`, `go.mod`, and `laravel-go/.agents/skills/`).
 
 ## Execution Checklist for Existing Project Migrations
 
