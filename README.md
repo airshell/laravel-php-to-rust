@@ -2,7 +2,11 @@
 
 ![Laravel PHP to Rust](laravel-php-to-rust.jpg)
 
-AI-assisted **Laravel PHP** (`laravel/laravel` + `laravel/framework`) to **Laravel for Rust** (`laravel/rust` + `laravel/rust-framework`) and **Laravel for Go** (`go.laravel.com`) migration toolkit: Tree-sitter PHP analyzer, version-aware compatibility profiles, vertical-slice agent skills, best-practice guides, and HTTP/DB parity tests.
+AI-assisted **Laravel PHP** ([`laravel/laravel`](https://github.com/laravel/laravel) + [`laravel/framework`](https://github.com/laravel/framework)) to **Laravel for Rust** ([`laravel/rust`](https://github.com/laravel/rust) + [`laravel/rust-framework`](https://github.com/laravel/rust-framework)) and **Laravel for Go** ([`laravel/go`](https://github.com/laravel/go) + [`laravel/go-framework`](https://github.com/laravel/go-framework) / [`go.laravel.com`](https://laravel.com/go)) migration toolkit: Tree-sitter PHP analyzer, version-aware compatibility profiles, vertical-slice agent skills, best-practice guides, and HTTP/DB parity tests.
+
+**Official Target Repositories & Docs:**
+- **Laravel for Rust:** [laravel/rust](https://github.com/laravel/rust) · [laravel/rust-framework](https://github.com/laravel/rust-framework) · [Docs](https://laravel.com/rust)
+- **Laravel for Go:** [laravel/go](https://github.com/laravel/go) · [laravel/go-framework](https://github.com/laravel/go-framework) · [Docs](https://laravel.com/go)
 
 ---
 
